@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { MessageSquareQuote, ChevronLeft, ChevronRight, Star } from 'lucide-react';
+import { MessageSquareQuote, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface TestimonialsProps {
   onCtaClick?: () => void;
@@ -86,7 +86,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onCtaClick }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const isInteractingRef = useRef(false);
-  const pauseTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const pauseTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isVisibleRef = useRef(true);
 
   // Mouse drag state for desktop
@@ -94,7 +94,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onCtaClick }) => {
   const dragStartXRef = useRef(0);
   const dragScrollLeftRef = useRef(0);
 
-  // Create 3 sets for continuous infinite seamless looping with 9 cards
+  // Create 3 sets for continuous infinite seamless looping
   const infiniteTestimonials = [
     ...TESTIMONIAL_IMAGES.map((item, idx) => ({ ...item, uniqueKey: `set0-${idx}` })),
     ...TESTIMONIAL_IMAGES.map((item, idx) => ({ ...item, uniqueKey: `set1-${idx}` })),
@@ -190,22 +190,18 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onCtaClick }) => {
 
     let animationFrameId: number;
     let lastTime = performance.now();
-    // Accelerated continuous glide speed in pixels per second
     const speed = 90;
 
     const autoScroll = (currentTime: number) => {
       const delta = (currentTime - lastTime) / 1000;
       lastTime = currentTime;
 
-      // Only scroll when visible and user is not actively interacting
       if (isVisibleRef.current && !isInteractingRef.current && container) {
         const step = getCardStep();
         const setWidth = step * TESTIMONIAL_IMAGES.length;
 
-        // Apply smooth delta increment (capped to prevent big jumps on tab blur)
         container.scrollLeft += speed * Math.min(delta, 0.08);
 
-        // Seamless infinite loop without any visual flicker
         if (setWidth > 0) {
           if (container.scrollLeft >= setWidth * 2.8) {
             container.scrollLeft -= setWidth;
@@ -258,7 +254,6 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onCtaClick }) => {
       className="bg-white px-3 xs:px-4 sm:px-6 py-16 sm:py-24 text-[#173B4D] relative overflow-hidden scroll-mt-6"
     >
       <div className="mx-auto max-w-6xl">
-        
         {/* Section Header */}
         <div className="text-center">
           <div className="inline-flex items-center gap-2 rounded-full bg-[#FAF8F5] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#C4932F] border border-[#EAE5DB] shadow-2xs">
@@ -273,26 +268,32 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onCtaClick }) => {
         </div>
 
         {/* Carousel Container with lateral blur overlay and controls */}
-        <div 
+        <div
           ref={wrapperRef}
           className="relative mt-10 sm:mt-14"
-          onMouseEnter={() => { isInteractingRef.current = true; }}
-          onMouseLeave={() => { 
+          onMouseEnter={() => {
+            isInteractingRef.current = true;
+          }}
+          onMouseLeave={() => {
             if (!isDragging) {
-              isInteractingRef.current = false; 
+              isInteractingRef.current = false;
             }
           }}
-          onTouchStart={() => { isInteractingRef.current = true; }}
-          onTouchEnd={() => { pauseTemporarily(2800); }}
+          onTouchStart={() => {
+            isInteractingRef.current = true;
+          }}
+          onTouchEnd={() => {
+            pauseTemporarily(2800);
+          }}
         >
           {/* Efeito Blur Lateral Esquerdo - Otimizado para Mobile */}
-          <div 
+          <div
             className="pointer-events-none absolute left-0 top-0 bottom-0 z-10 w-6 xs:w-10 sm:w-28 md:w-36 bg-gradient-to-r from-white via-white/80 to-transparent sm:backdrop-blur-xs"
             aria-hidden="true"
           />
 
           {/* Efeito Blur Lateral Direito - Otimizado para Mobile */}
-          <div 
+          <div
             className="pointer-events-none absolute right-0 top-0 bottom-0 z-10 w-6 xs:w-10 sm:w-28 md:w-36 bg-gradient-to-l from-white via-white/80 to-transparent sm:backdrop-blur-xs"
             aria-hidden="true"
           />
@@ -334,10 +335,10 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onCtaClick }) => {
             className={`flex gap-4 sm:gap-6 overflow-x-auto no-scrollbar py-3 sm:py-4 px-4 sm:px-12 select-none ${
               isDragging ? 'cursor-grabbing' : 'cursor-grab'
             }`}
-            style={{ 
-              scrollbarWidth: 'none', 
+            style={{
+              scrollbarWidth: 'none',
               msOverflowStyle: 'none',
-              WebkitOverflowScrolling: 'touch'
+              WebkitOverflowScrolling: 'touch',
             }}
           >
             {infiniteTestimonials.map((item) => (
@@ -395,7 +396,6 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onCtaClick }) => {
             </button>
           </div>
         )}
-
       </div>
     </section>
   );

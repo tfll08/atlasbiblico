@@ -1,15 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Sparkles, 
-  ArrowRight, 
-  MonitorSmartphone, 
-  Lock, 
-  Headphones
-} from 'lucide-react';
+import { ArrowRight, Lock, Check } from 'lucide-react';
 
 interface OfferSectionProps {
   onCtaClick?: () => void;
 }
+
+const OFFER_ITEMS = [
+  '4 volumes completos do Atlas Bíblico Visual',
+  'Mais de 300 páginas visuais organizadas por temas',
+  '4 guias visuais complementares',
+  'Quiz Bíblico Visual',
+  'Acesso pelo navegador com experiência de aplicativo',
+  'Downloads em PDF para consultar offline e imprimir',
+  'Acesso imediato após a confirmação do pagamento',
+  'Acesso vitalício sem mensalidades',
+];
 
 export const OfferSection: React.FC<OfferSectionProps> = ({ onCtaClick }) => {
   const BASE_CHECKOUT_URL = 'https://pagamento.projetoreino.com/checkout/212527976:1';
@@ -31,44 +36,42 @@ export const OfferSection: React.FC<OfferSectionProps> = ({ onCtaClick }) => {
   }, []);
 
   return (
-    <section id="oferta" className="relative px-4 xs:px-5 sm:px-6 py-16 sm:py-24 bg-white text-[#173B4D] scroll-mt-6 border-y border-[#EAE5DB] overflow-hidden">
-      {/* Elemento absoluto do quadriculado sutil de fundo (decorativo) */}
-      <div 
-        className="absolute inset-0 pointer-events-none text-[#173B4D] opacity-[0.04] z-0" 
+    <section
+      id="oferta"
+      className="relative px-4 xs:px-5 sm:px-6 pt-12 sm:pt-16 pb-6 sm:pb-10 bg-[#FAF8F5] text-[#173B4D] scroll-mt-6 border-t border-[#EAE5DB] overflow-hidden"
+    >
+      {/* Elemento sutil de papel quadriculado */}
+      <div
+        className="absolute inset-0 pointer-events-none text-[#173B4D] opacity-[0.035] z-0"
         aria-hidden="true"
         style={{
-          backgroundImage: 'linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px)',
+          backgroundImage:
+            'linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px)',
           backgroundSize: '40px 40px',
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-4xl text-center">
-        
-        {/* 1. CABEÇALHO DA SESSÃO */}
-        <h2 className="mt-2 mx-auto max-w-3xl font-heading text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#173B4D] text-balance break-words">
-          Tenha o Atlas completo para consultar sempre que estudar a{' '}
-          <span className="font-migra italic text-[#C4932F]">Bíblia</span>
+      <div className="relative z-10 mx-auto max-w-3xl text-center">
+        {/* Cabeçalho */}
+        <span className="inline-flex items-center rounded-full bg-white px-3.5 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#C4932F] border border-[#EAE5DB] shadow-2xs">
+          COLEÇÃO DIGITAL COMPLETA
+        </span>
+
+        <h2 className="mt-3 mx-auto max-w-2xl font-heading text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug tracking-tight text-[#173B4D] text-balance">
+          Tenha seu Atlas Bíblico sempre ao{' '}
+          <span className="font-migra italic font-normal text-[#C85A32]">
+            alcance das mãos.
+          </span>
         </h2>
 
-        {/* Subtítulo de apoio */}
-        <p className="mt-3 mx-auto max-w-xl text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-[#C4932F] leading-relaxed text-balance">
-          4 VOLUMES + 4 GUIAS + QUIZ BÍBLICO + ACESSO VITALÍCIO
+        <p className="mt-2.5 mx-auto max-w-2xl text-sm sm:text-base leading-relaxed text-[#5C6E75] text-balance">
+          Tudo o que você precisa para visualizar os lugares, acompanhar as jornadas e compreender melhor o contexto das histórias bíblicas.
         </p>
 
-        {/* 2. CARD PRINCIPAL DE OFERTA */}
-        <div className="relative mt-12 sm:mt-14 mx-auto max-w-2xl rounded-3xl bg-white border-2 border-[#EAE5DB] p-5 xs:p-6 sm:p-8 md:p-10 shadow-xl transition-all duration-300 hover:border-[#D8AC4F]/50">
-          
-          {/* Badge flutuante no topo do card (centralizado) */}
-          <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#173B4D] px-4 sm:px-5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#FDE68A] shadow-md border border-[#D8AC4F]/40 whitespace-nowrap">
-              <Sparkles className="h-3.5 w-3.5 text-[#E5C158]" />
-              <span>Acesso Completo + 4 Bônus</span>
-            </span>
-          </div>
-
-
-          {/* MOCKUP DO PRODUTO com hover sutil e lazy loading */}
-          <div className="my-6 sm:my-8 w-full flex justify-center">
+        {/* Card Principal da Oferta */}
+        <div className="relative mt-8 sm:mt-10 mx-auto max-w-2xl rounded-3xl bg-white border-2 border-[#EAE5DB] p-5 xs:p-6 sm:p-8 shadow-xl">
+          {/* Mockup do Produto */}
+          <div className="mb-5 sm:mb-6 w-full flex justify-center">
             <img
               src="/images/offer-bundle.webp"
               alt="Coleção Atlas Bíblico Visual Completo"
@@ -83,117 +86,86 @@ export const OfferSection: React.FC<OfferSectionProps> = ({ onCtaClick }) => {
                   e.currentTarget.src = 'https://i.imgur.com/punOLdB.png';
                 }
               }}
-              className="w-full max-w-lg h-auto object-contain select-none filter drop-shadow-xl transition-transform duration-500 hover:scale-[1.02]"
+              className="w-full max-w-md h-auto object-contain select-none filter drop-shadow-lg"
             />
           </div>
 
-          {/* BLOCO "VOCÊ RECEBE" (Container interno em estilo card secundário) */}
-          <div className="my-6 sm:my-8 rounded-2xl bg-[#FAF8F5] border border-[#EAE5DB] p-5 sm:p-6 shadow-xs text-left">
-            {/* Título em caixa alta */}
-            <div className="mb-4 sm:mb-5">
-              <h3 className="font-heading text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#C4932F]">
-                O QUE VOCÊ VAI RECEBER:
-              </h3>
-            </div>
+          {/* Checklist Completo */}
+          <div className="rounded-2xl bg-[#FAF8F5] border border-[#EAE5DB] p-4 sm:p-6 text-left">
+            <h3 className="font-heading text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#C4932F] mb-3.5">
+              O que está incluído:
+            </h3>
 
-            {/* Lista com ícones de confirmação (checkmarks estilizados) */}
-            <div className="space-y-3">
-              {[
-                '+300 páginas visuais de mapas e conteúdos bíblicos para consulta',
-                '4 volumes completos do Atlas Bíblico Visual',
-                '4 guias visuais + Quiz Bíblico Visual',
-                'Arquivos disponíveis para baixar e imprimir',
-                'Acesso pelo celular, tablet ou computador',
-                'Área de membros com experiência de app',
-                'Acesso liberado após a confirmação do pagamento',
-                'Acesso vitalício + Atualizações',
-              ].map((text, idx) => (
-                <div key={idx} className="flex items-center gap-2.5 sm:gap-3">
-                  <div className="w-5 h-5 rounded-full bg-[#173B4D] text-[#E5C158] flex items-center justify-center font-extrabold text-xs shrink-0 select-none shadow-2xs">
-                    ✓
-                  </div>
+            <ul className="space-y-2.5">
+              {OFFER_ITEMS.map((text, idx) => (
+                <li key={idx} className="flex items-start gap-2.5">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#173B4D] text-[#E5C158]">
+                    <Check className="h-3 w-3 stroke-[3]" />
+                  </span>
                   <span className="text-[#173B4D] font-medium text-xs sm:text-sm leading-snug">
                     {text}
                   </span>
-                </div>
+                </li>
               ))}
-            </div>
-
-            {/* Linha divisória sutil com o aviso de entrega */}
-            <div className="border-t border-[#EAE5DB] pt-3.5 mt-4">
-              <p className="text-[11px] sm:text-xs text-[#5C6E75] font-normal text-center sm:text-left">
-                Após a confirmação do pagamento, você recebe por e-mail o acesso à área de membros.
-              </p>
-            </div>
+            </ul>
           </div>
 
-          {/* BLOCO DE PREÇO EM DESTAQUE */}
-          <div className="mt-6 sm:mt-8 mb-6 flex flex-col items-center justify-center text-center">
-            
-            {/* Ancoragem de preço com valor riscado */}
-            <div className="flex items-center justify-center gap-2 text-sm sm:text-base">
-              <span className="text-[#5C6E75] font-medium">De</span>
-              <span className="font-semibold text-rose-500 line-through">R$ 97</span>
-              <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#C4932F]">
-                por apenas
-              </span>
-            </div>
+          {/* Bloco de Preço */}
+          <div className="mt-6 sm:mt-7 flex flex-col items-center justify-center text-center">
+            <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#C4932F]">
+              Tudo isso por apenas
+            </span>
 
-            {/* Preço final em tipografia bem grande e pesada: "R$ 45" */}
-            <div className="mt-2 flex items-baseline justify-center gap-2 whitespace-nowrap">
-              <span className="text-3xl sm:text-4xl lg:text-5xl font-bold accent-serif text-[#C4932F] self-end mb-2 sm:mb-4">
+            <div className="mt-1.5 flex items-baseline justify-center gap-1.5 whitespace-nowrap">
+              <span className="text-2xl sm:text-3xl font-bold font-migra italic text-[#C4932F] self-end mb-2 sm:mb-3">
                 R$
               </span>
-              <span className="text-7xl sm:text-8xl lg:text-9xl font-black tracking-tight leading-none text-[#173B4D]">
-                45
+              <span className="text-6xl sm:text-7xl lg:text-8xl font-black tracking-tight leading-none text-[#173B4D]">
+                45,00
               </span>
             </div>
 
-            {/* Informações de compra logo abaixo */}
-            <p className="mt-3 text-xs sm:text-sm font-medium text-[#5C6E75] tracking-wide">
-              Pagamento único • Acesso vitalício
+            <p className="mt-2 text-xs sm:text-sm font-semibold text-[#5C6E75]">
+              Pagamento único. Sem mensalidades.
             </p>
           </div>
 
-          {/* BOTÃO DE AÇÃO (CTA PRINCIPAL) */}
-          <div className="mt-6 sm:mt-8 flex flex-col items-center">
+          {/* CTA Principal */}
+          <div className="mt-5 sm:mt-6 flex flex-col items-center">
             {onCtaClick ? (
               <button
+                type="button"
                 onClick={onCtaClick}
-                className="animate-breathe group relative inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#16A34A] px-6 sm:px-12 py-4 sm:py-5 text-base sm:text-lg font-bold uppercase tracking-[0.08em] text-white shadow-xl shadow-green-900/25 transition-all duration-300 hover:bg-[#15803D] hover:scale-[1.02] active:scale-[0.99] cursor-pointer border border-emerald-400/40"
+                className="animate-breathe group inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#16A34A] px-6 sm:px-10 py-4 sm:py-5 text-sm sm:text-base font-bold uppercase tracking-[0.06em] text-white shadow-lg shadow-green-900/20 transition-colors hover:bg-[#15803D] active:scale-[0.99] cursor-pointer"
               >
-                <span>QUERO ACESSAR O ATLAS COMPLETO</span>
+                <span>QUERO ACESSAR MEU ATLAS AGORA</span>
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </button>
             ) : (
               <a
                 href={checkoutUrl}
-                className="animate-breathe group relative inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#16A34A] px-6 sm:px-12 py-4 sm:py-5 text-base sm:text-lg font-bold uppercase tracking-[0.08em] text-white shadow-xl shadow-green-900/25 transition-all duration-300 hover:bg-[#15803D] hover:scale-[1.02] active:scale-[0.99] cursor-pointer border border-emerald-400/40"
+                className="animate-breathe group inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#16A34A] px-6 sm:px-10 py-4 sm:py-5 text-sm sm:text-base font-bold uppercase tracking-[0.06em] text-white shadow-lg shadow-green-900/20 transition-colors hover:bg-[#15803D] active:scale-[0.99] cursor-pointer"
               >
-                <span>QUERO ACESSAR O ATLAS COMPLETO</span>
+                <span>QUERO ACESSAR MEU ATLAS AGORA</span>
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </a>
             )}
 
-            {/* SELOS DE CONFIANÇA E SEGURANÇA */}
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs text-[#5C6E75]">
-              <div className="flex items-center gap-1.5 font-medium">
-                <Lock className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                <span>Pagamento seguro</span>
-              </div>
-              <div className="flex items-center gap-1.5 font-medium">
-                <MonitorSmartphone className="h-3.5 w-3.5 text-[#173B4D] shrink-0" />
-                <span>100% digital</span>
-              </div>
-              <div className="flex items-center gap-1.5 font-medium">
-                <Headphones className="h-3.5 w-3.5 text-[#C4932F] shrink-0" />
-                <span>Suporte por e-mail e whatsapp</span>
-              </div>
+            {/* Informações abaixo do botão */}
+            <div className="mt-4 space-y-1.5 text-center">
+              <p className="inline-flex flex-wrap items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold text-[#173B4D]">
+                <Lock className="h-3.5 w-3.5 text-[#15803D] shrink-0" />
+                <span>Compra segura • Acesso imediato • Garantia de 7 dias</span>
+              </p>
+              <p className="text-[11px] sm:text-xs text-[#5C6E75] leading-relaxed">
+                Após a confirmação do pagamento, você receberá as instruções de acesso no seu e-mail.
+              </p>
+              <p className="text-[11px] sm:text-xs font-medium text-[#5C6E75]">
+                Produto 100% digital. Nenhum material físico será enviado.
+              </p>
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );
