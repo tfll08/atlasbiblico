@@ -1,5 +1,15 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { Globe, Smartphone, Download, ShieldCheck, Pause, Play, Maximize2, X } from 'lucide-react';
+import {
+  Globe,
+  Smartphone,
+  Download,
+  FolderCheck,
+  Sparkles,
+  Pause,
+  Play,
+  Maximize2,
+  X,
+} from 'lucide-react';
 
 /**
  * Mídia principal da demonstração do Web App na seção "Veja como funciona".
@@ -17,15 +27,19 @@ const PLATFORM_BENEFITS = [
   },
   {
     icon: Smartphone,
-    text: 'Adicione à tela inicial do celular.',
+    text: 'Adicione à tela inicial do celular, como um aplicativo.',
   },
   {
     icon: Download,
-    text: 'Baixe os materiais para consultar offline.',
+    text: 'Baixe seus materiais para consultar offline.',
   },
   {
-    icon: ShieldCheck,
-    text: 'Sem mensalidades.',
+    icon: FolderCheck,
+    text: 'Encontre todas as suas compras em um só lugar.',
+  },
+  {
+    icon: Sparkles,
+    text: 'Explore novos materiais complementares.',
   },
 ];
 
@@ -92,7 +106,7 @@ export const WebAppDemo: React.FC<WebAppDemoProps> = ({ onCtaClick, onModalState
           </h2>
 
           <p className="mt-2.5 mx-auto max-w-2xl text-sm sm:text-base leading-relaxed text-[#5C6E75] text-balance">
-            Acesse pelo celular, escolha o tema que deseja estudar e consulte os mapas, trajetos e guias enquanto acompanha sua leitura da Bíblia.
+            Acesse sua biblioteca digital pelo celular, consulte os materiais adquiridos, baixe seus PDFs e descubra novos conteúdos para aprofundar seus estudos.
           </p>
         </div>
 
@@ -187,20 +201,23 @@ export const WebAppDemo: React.FC<WebAppDemoProps> = ({ onCtaClick, onModalState
             </div>
           </div>
 
-          {/* 4 Benefícios Compactos da Plataforma */}
+          {/* 5 Benefícios Compactos da Plataforma */}
           <div className="md:col-span-7 flex flex-col gap-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {PLATFORM_BENEFITS.map((item, idx) => {
                 const Icon = item.icon;
+                const isLastOdd = idx === PLATFORM_BENEFITS.length - 1;
                 return (
                   <div
                     key={idx}
-                    className="flex items-center gap-3.5 rounded-xl bg-white border border-[#EAE5DB] p-4 shadow-2xs"
+                    className={`flex items-center gap-3.5 rounded-xl bg-white border border-[#EAE5DB] p-4 shadow-2xs ${
+                      isLastOdd ? 'sm:col-span-2' : ''
+                    }`}
                   >
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#173B4D] text-[#E5C158]">
                       <Icon className="h-5 w-5 stroke-[2]" />
                     </div>
-                    <span className="text-sm font-semibold text-[#173B4D] leading-snug">
+                    <span className="text-sm font-semibold text-[#173B4D] leading-snug text-left">
                       {item.text}
                     </span>
                   </div>

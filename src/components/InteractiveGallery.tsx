@@ -444,14 +444,14 @@ export const InteractiveGallery: React.FC<InteractiveGalleryProps> = ({
           </div>
 
           <h2 className="mt-3 mx-auto max-w-3xl font-heading text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug tracking-tight text-white text-balance">
-            Descubra os lugares que marcaram as{' '}
+            Escolha uma história e descubra{' '}
             <span className="font-migra italic font-normal text-[#E5C158]">
-              histórias da Bíblia.
+              onde tudo aconteceu.
             </span>
           </h2>
 
           <p className="mt-2.5 mx-auto max-w-2xl text-sm sm:text-base leading-relaxed text-[#D1E0E5] text-balance">
-            Escolha um dos volumes abaixo e conheça algumas das páginas que você poderá consultar durante seus estudos.
+            Navegue pelos quatro volumes e amplie os mapas para conhecer os detalhes que você poderá explorar durante seus estudos.
           </p>
         </div>
 

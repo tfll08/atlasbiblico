@@ -112,6 +112,18 @@ export const OfferSection: React.FC<OfferSectionProps> = ({ onCtaClick }) => {
 
           {/* Bloco de Preço */}
           <div className="mt-6 sm:mt-7 flex flex-col items-center justify-center text-center">
+            <div className="mb-4 max-w-lg space-y-2 text-xs sm:text-sm leading-relaxed text-[#5C6E75] text-balance">
+              <p className="font-semibold text-[#173B4D]/85">
+                Uma coleção para acompanhar seus estudos por muitos anos.
+              </p>
+              <p>
+                Consulte os mapas durante seus devocionais, prepare suas aulas, revise acontecimentos e explore novas passagens sempre que desejar.
+              </p>
+              <p>
+                Com um único pagamento, toda essa coleção estará disponível para você.
+              </p>
+            </div>
+
             <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#C4932F]">
               Tudo isso por apenas
             </span>

@@ -21,11 +21,10 @@ export const ComplementaryGuides: React.FC<ComplementaryGuidesProps> = ({ onCtaC
           </div>
 
           <h2 className="mt-3 mx-auto max-w-3xl font-heading text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug tracking-tight text-white text-balance">
-            E você ainda recebe{' '}
+            Além dos 4 volumes, você recebe mais{' '}
             <span className="font-migra italic font-normal text-[#E5C158]">
-              4 guias visuais
-            </span>{' '}
-            para aprofundar seus estudos.
+              4 guias visuais e um Quiz Bíblico.
+            </span>
           </h2>
 
           <p className="mx-auto mt-2.5 max-w-2xl text-sm sm:text-base text-[#D1E0E5] leading-relaxed text-balance">
