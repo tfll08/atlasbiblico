@@ -2,12 +2,11 @@ import React, { useRef, useState, useEffect } from 'react';
 import { Globe, Smartphone, Download, ShieldCheck, Pause, Play, Maximize2, X } from 'lucide-react';
 
 /**
- * ESPAÇO PREPARADO PARA O VÍDEO REAL DO WEB APP:
- * Quando a gravação em MP4 (15-20s, proporção vertical 9:16) estiver pronta,
- * basta inserir a URL ou o caminho em /public abaixo (ex: '/videos/webapp-demo.mp4').
- * Enquanto estiver como null, exibimos uma imagem real do produto sem player vazio.
+ * Mídia principal da demonstração do Web App na seção "Veja como funciona".
+ * Caso seja substituído por vídeo MP4 no futuro, basta preencher WEB_APP_DEMO_VIDEO_URL.
  */
 export const WEB_APP_DEMO_VIDEO_URL: string | null = null;
+export const WEB_APP_DEMO_GIF_URL = 'https://i.imgur.com/1n92OsZ.gif';
 export const WEB_APP_DEMO_POSTER = '/video-preview-thumb.jpg';
 export const WEB_APP_FALLBACK_IMAGE = '/images/volumes/vol-3-map.webp';
 
@@ -99,14 +98,17 @@ export const WebAppDemo: React.FC<WebAppDemoProps> = ({ onCtaClick, onModalState
 
         {/* Layout Smartphone Mockup + Benefícios Compactos */}
         <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-12 gap-7 sm:gap-10 items-center">
-          {/* Mockup de Smartphone */}
+          {/* Mockup de Smartphone adaptado à proporção do GIF (352x764) */}
           <div className="md:col-span-5 flex justify-center">
-            <div className="relative w-full max-w-[248px] xs:max-w-[264px] sm:max-w-[285px] rounded-[2.2rem] bg-[#173B4D] p-2.5 shadow-xl border border-[#102A36]">
-              {/* Alto-falante / Notch sutil do celular */}
-              <div className="mx-auto mb-2 h-1.5 w-14 rounded-full bg-white/20" aria-hidden="true" />
+            <div className="relative w-full max-w-[230px] xs:max-w-[248px] sm:max-w-[268px] rounded-[2.4rem] bg-[#173B4D] p-2.5 shadow-2xl border-2 border-[#102A36] ring-1 ring-white/15">
+              {/* Alto-falante / câmera frontal */}
+              <div className="mx-auto mb-2 flex items-center justify-center gap-2" aria-hidden="true">
+                <span className="h-1.5 w-12 rounded-full bg-white/25" />
+                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+              </div>
 
-              {/* Tela interna */}
-              <div className="relative overflow-hidden rounded-[1.6rem] bg-white border border-black/10 aspect-[3/4]">
+              {/* Tela interna na proporção exata do GIF (352:764) */}
+              <div className="relative overflow-hidden rounded-[1.75rem] bg-[#0E252D] border border-black/25 aspect-[352/764]">
                 {hasVideo && WEB_APP_DEMO_VIDEO_URL ? (
                   <>
                     <video
@@ -123,7 +125,6 @@ export const WebAppDemo: React.FC<WebAppDemoProps> = ({ onCtaClick, onModalState
                       className="w-full h-full object-cover block select-none"
                     />
 
-                    {/* Botão discreto para pausar/retomar */}
                     <button
                       type="button"
                       onClick={handleTogglePlay}
@@ -147,23 +148,24 @@ export const WebAppDemo: React.FC<WebAppDemoProps> = ({ onCtaClick, onModalState
                   <button
                     type="button"
                     onClick={() => setIsExpanded(true)}
-                    aria-label="Ampliar prévia visual do Atlas no celular"
-                    className="w-full h-full block bg-[#FAF8F5] group cursor-pointer focus:outline-hidden"
+                    aria-label="Ampliar demonstração do Atlas no celular"
+                    className="w-full h-full block bg-[#0E252D] group cursor-pointer focus:outline-hidden"
                   >
                     <img
-                      src={WEB_APP_FALLBACK_IMAGE}
-                      alt="Visualização de mapa do Atlas Bíblico Visual no celular"
-                      width={750}
-                      height={1000}
+                      src={WEB_APP_DEMO_GIF_URL}
+                      alt="Demonstração da navegação na plataforma digital do Atlas Bíblico Visual pelo celular"
+                      width={352}
+                      height={764}
                       loading="lazy"
                       decoding="async"
+                      referrerPolicy="no-referrer"
                       draggable={false}
                       onError={(e) => {
-                        if (e.currentTarget.src !== WEB_APP_DEMO_POSTER) {
-                          e.currentTarget.src = WEB_APP_DEMO_POSTER;
+                        if (e.currentTarget.src !== WEB_APP_FALLBACK_IMAGE) {
+                          e.currentTarget.src = WEB_APP_FALLBACK_IMAGE;
                         }
                       }}
-                      className="w-full h-full object-contain p-1 select-none transition-transform duration-300 group-hover:scale-[1.02]"
+                      className="w-full h-full object-contain select-none"
                     />
                   </button>
                 )}
@@ -179,6 +181,9 @@ export const WebAppDemo: React.FC<WebAppDemoProps> = ({ onCtaClick, onModalState
                   <span>Ampliar</span>
                 </button>
               </div>
+
+              {/* Barra inferior sutil do smartphone */}
+              <div className="mx-auto mt-2 h-1 w-16 rounded-full bg-white/20" aria-hidden="true" />
             </div>
           </div>
 
@@ -233,7 +238,7 @@ export const WebAppDemo: React.FC<WebAppDemoProps> = ({ onCtaClick, onModalState
           onClick={() => setIsExpanded(false)}
         >
           <div
-            className="relative w-full max-w-lg rounded-2xl bg-[#0F2833] border border-white/20 p-3 sm:p-4 shadow-2xl"
+            className="relative w-full max-w-md rounded-2xl bg-[#0F2833] border border-white/20 p-3 sm:p-4 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-3 px-1">
@@ -249,7 +254,7 @@ export const WebAppDemo: React.FC<WebAppDemoProps> = ({ onCtaClick, onModalState
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="rounded-xl overflow-hidden bg-white flex items-center justify-center">
+            <div className="rounded-xl overflow-hidden bg-[#0E252D] flex items-center justify-center">
               {hasVideo && WEB_APP_DEMO_VIDEO_URL ? (
                 <video
                   src={WEB_APP_DEMO_VIDEO_URL}
@@ -260,13 +265,19 @@ export const WebAppDemo: React.FC<WebAppDemoProps> = ({ onCtaClick, onModalState
                   playsInline
                   controls
                   controlsList="nodownload"
-                  className="w-full max-h-[75vh] object-contain"
+                  className="w-full max-h-[80vh] object-contain"
                 />
               ) : (
                 <img
-                  src={WEB_APP_FALLBACK_IMAGE}
-                  alt="Prévia ampliada de página do Atlas Bíblico Visual"
-                  className="w-full max-h-[75vh] object-contain p-2"
+                  src={WEB_APP_DEMO_GIF_URL}
+                  alt="Demonstração ampliada da plataforma Atlas Bíblico Visual"
+                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    if (e.currentTarget.src !== WEB_APP_FALLBACK_IMAGE) {
+                      e.currentTarget.src = WEB_APP_FALLBACK_IMAGE;
+                    }
+                  }}
+                  className="w-full max-h-[80vh] object-contain"
                 />
               )}
             </div>
