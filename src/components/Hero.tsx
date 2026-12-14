@@ -1,11 +1,36 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Check } from 'lucide-react';
 
 interface HeroProps {
   onCtaClick: () => void;
 }
 
+const AUDIENCE_ITEMS = [
+  'quem estuda a Bíblia',
+  'professores de EBD',
+  'líderes e pregadores',
+  'quem prepara aulas e mensagens',
+];
+
 export const Hero: React.FC<HeroProps> = ({ onCtaClick }) => {
+  const [audienceIndex, setAudienceIndex] = useState(0);
+  const [isFading, setIsFading] = useState(false);
+
+  useEffect(() => {
+    let fadeTimeout: ReturnType<typeof setTimeout> | null = null;
+    const interval = setInterval(() => {
+      setIsFading(true);
+      fadeTimeout = setTimeout(() => {
+        setAudienceIndex((prev) => (prev + 1) % AUDIENCE_ITEMS.length);
+        setIsFading(false);
+      }, 350);
+    }, 2800);
+
+    return () => {
+      clearInterval(interval);
+      if (fadeTimeout) clearTimeout(fadeTimeout);
+    };
+  }, []);
   return (
     <section id="hero" className="bg-white px-3.5 xs:px-4 sm:px-6 pt-5 sm:pt-10 pb-10 sm:pb-16">
       <div className="mx-auto max-w-5xl text-center">
@@ -187,7 +212,7 @@ export const Hero: React.FC<HeroProps> = ({ onCtaClick }) => {
         >
           <li className="inline-flex items-center gap-1.5">
             <Check className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#15803D] stroke-[2.8] shrink-0" />
-            <span>Acesso imediato</span>
+            <span>Acesso vitalício e imediato</span>
           </li>
           <li className="inline-flex items-center gap-1.5">
             <Check className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#15803D] stroke-[2.8] shrink-0" />
@@ -198,6 +223,23 @@ export const Hero: React.FC<HeroProps> = ({ onCtaClick }) => {
             <span>Garantia de 7 dias</span>
           </li>
         </ul>
+
+        {/* Linha dinâmica rotativa: Feito para */}
+        <div className="mt-5 sm:mt-6 flex items-center justify-center">
+          <div className="inline-flex max-w-full items-center justify-center gap-2 px-3.5 xs:px-4 py-2 rounded-full bg-[#FAF8F5] border border-[#EAE5DB] shadow-2xs">
+            <span className="text-[11px] xs:text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#5C6E75] shrink-0">
+              Feito para
+            </span>
+            <span className="text-[#C4932F] font-bold select-none text-xs sm:text-sm">→</span>
+            <span
+              className={`font-migra italic font-bold text-[#173B4D] text-xs xs:text-sm sm:text-base transition-all duration-300 min-w-[155px] xs:min-w-[175px] sm:min-w-[210px] text-left ${
+                isFading ? 'opacity-0 -translate-y-0.5' : 'opacity-100 translate-y-0'
+              }`}
+            >
+              {AUDIENCE_ITEMS[audienceIndex]}
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   );
