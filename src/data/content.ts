@@ -118,8 +118,9 @@ export const COMPLEMENTARY_GUIDES: ComplementaryGuideItem[] = [
     theme: 'characters',
     accentColor: '#1F424D',
     iconName: 'Users',
-    imageSrc: 'https://i.imgur.com/7N1c0Yc.png',
-    fallbackSrc: '/images/bonus-1.webp',
+    imageSrc: '/images/bonus-1-v2.webp',
+    imageSrcSm: '/images/bonus-1-v2-sm.webp',
+    fallbackSrc: 'https://i.imgur.com/7N1c0Yc.png',
     fillCard: true,
     originalPrice: 'R$ 19,90'
   },
@@ -130,8 +131,9 @@ export const COMPLEMENTARY_GUIDES: ComplementaryGuideItem[] = [
     theme: 'timeline',
     accentColor: '#A37222',
     iconName: 'Clock',
-    imageSrc: 'https://i.imgur.com/lyiBzji.png',
-    fallbackSrc: '/images/bonus-2.webp',
+    imageSrc: '/images/bonus-2-v2.webp',
+    imageSrcSm: '/images/bonus-2-v2-sm.webp',
+    fallbackSrc: 'https://i.imgur.com/lyiBzji.png',
     fillCard: true,
     originalPrice: 'R$ 19,90'
   },
@@ -142,8 +144,9 @@ export const COMPLEMENTARY_GUIDES: ComplementaryGuideItem[] = [
     theme: 'prophets',
     accentColor: '#8C3E26',
     iconName: 'Scroll',
-    imageSrc: 'https://i.imgur.com/bBX4ZGx.png',
-    fallbackSrc: '/images/bonus-3.webp',
+    imageSrc: '/images/bonus-3-v2.webp',
+    imageSrcSm: '/images/bonus-3-v2-sm.webp',
+    fallbackSrc: 'https://i.imgur.com/bBX4ZGx.png',
     fillCard: true,
     originalPrice: 'R$ 17,90'
   },
@@ -154,8 +157,9 @@ export const COMPLEMENTARY_GUIDES: ComplementaryGuideItem[] = [
     theme: 'kingdoms',
     accentColor: '#345243',
     iconName: 'Shield',
-    imageSrc: 'https://i.imgur.com/u7vVWiQ.png',
-    fallbackSrc: '/images/bonus-4.webp',
+    imageSrc: '/images/bonus-4-v2.webp',
+    imageSrcSm: '/images/bonus-4-v2-sm.webp',
+    fallbackSrc: 'https://i.imgur.com/u7vVWiQ.png',
     fillCard: true,
     originalPrice: 'R$ 17,90'
   }

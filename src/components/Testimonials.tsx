@@ -76,7 +76,7 @@ const TESTIMONIAL_IMAGES: TestimonialImage[] = [
   },
   {
     id: 'depoimento-11',
-    src: '/images/depoimentos/depoimento-11.png?v=2',
+    src: '/images/depoimentos/depoimento-11.webp',
     fallbackSrc: 'https://i.imgur.com/4EnNzHw.png',
     alt: 'Depoimento da leitora Gilka recomendando o Atlas Bíblico Visual para a família',
   },

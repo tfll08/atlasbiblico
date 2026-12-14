@@ -15,9 +15,9 @@ import {
  * Mídia principal da demonstração do Web App na seção "Veja como funciona".
  * Caso seja substituído por vídeo MP4 no futuro, basta preencher WEB_APP_DEMO_VIDEO_URL.
  */
-export const WEB_APP_DEMO_VIDEO_URL: string | null = null;
+export const WEB_APP_DEMO_VIDEO_URL: string | null = '/videos/webapp-demo.mp4';
 export const WEB_APP_DEMO_GIF_URL = 'https://i.imgur.com/1n92OsZ.gif';
-export const WEB_APP_DEMO_POSTER = '/video-preview-thumb.jpg';
+export const WEB_APP_DEMO_POSTER = '/images/webapp-demo-poster.webp';
 export const WEB_APP_FALLBACK_IMAGE = '/images/volumes/vol-3-map.webp';
 
 const PLATFORM_BENEFITS = [
@@ -133,10 +133,10 @@ export const WebAppDemo: React.FC<WebAppDemoProps> = ({ onCtaClick, onModalState
                       loop
                       muted
                       playsInline
-                      preload="metadata"
+                      preload="auto"
                       disablePictureInPicture
                       onContextMenu={(e) => e.preventDefault()}
-                      className="w-full h-full object-cover block select-none"
+                      className="w-full h-full object-contain block select-none"
                     />
 
                     <button

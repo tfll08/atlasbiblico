@@ -40,7 +40,7 @@ export const Hero: React.FC<HeroProps> = ({ onCtaClick }) => {
           <span className="font-migra italic font-normal text-[#C85A32]">
             onde, quando e como
           </span>{' '}
-          as histórias aconteceram.
+          as histórias aconteceram
         </h1>
 
         {/* Mockup Principal */}

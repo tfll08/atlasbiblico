@@ -61,8 +61,31 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({ onCtaClick }) 
           </p>
         </div>
 
+        {/* Mockup visual dos 4 volumes incluídos */}
+        <div className="mt-7 sm:mt-9 flex justify-center">
+          <img
+            src="/images/bonus-bundle.webp"
+            srcSet="/images/bonus-bundle-sm.webp 680w, /images/bonus-bundle.webp 1200w"
+            sizes="(max-width: 640px) 92vw, 672px"
+            alt="Os 4 volumes e páginas ilustradas do Atlas Bíblico Visual"
+            width={1536}
+            height={1024}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            draggable={false}
+            onError={(e) => {
+              if (e.currentTarget.src !== 'https://i.imgur.com/3wZ0NlD.png') {
+                e.currentTarget.src = 'https://i.imgur.com/3wZ0NlD.png';
+                e.currentTarget.removeAttribute('srcset');
+              }
+            }}
+            className="w-full max-w-xl sm:max-w-2xl h-auto object-contain select-none filter drop-shadow-xl"
+          />
+        </div>
+
         {/* Lista Compacta de 5 Benefícios */}
-        <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+        <div className="mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
           {benefits.map((benefit, index) => {
             const Icon = benefit.icon;
             const isLast = index === benefits.length - 1;
