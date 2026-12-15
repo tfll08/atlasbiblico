@@ -1,6 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
 import {
-  Globe,
   Smartphone,
   Download,
   FolderCheck,
@@ -21,10 +20,6 @@ export const WEB_APP_DEMO_POSTER = '/images/webapp-demo-poster.webp';
 export const WEB_APP_FALLBACK_IMAGE = '/images/volumes/vol-3-map.webp';
 
 const PLATFORM_BENEFITS = [
-  {
-    icon: Globe,
-    text: 'Acesse diretamente pelo navegador.',
-  },
   {
     icon: Smartphone,
     text: 'Adicione à tela inicial do celular, como um aplicativo.',
@@ -201,33 +196,26 @@ export const WebAppDemo: React.FC<WebAppDemoProps> = ({ onCtaClick, onModalState
             </div>
           </div>
 
-          {/* 5 Benefícios Compactos da Plataforma */}
+          {/* 4 Benefícios Compactos da Plataforma (2x2 no mobile e desktop) */}
           <div className="md:col-span-7 flex flex-col gap-3">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
               {PLATFORM_BENEFITS.map((item, idx) => {
                 const Icon = item.icon;
-                const isLastOdd = idx === PLATFORM_BENEFITS.length - 1;
                 return (
                   <div
                     key={idx}
-                    className={`flex items-center gap-3.5 rounded-xl bg-white border border-[#EAE5DB] p-4 shadow-2xs ${
-                      isLastOdd ? 'sm:col-span-2' : ''
-                    }`}
+                    className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5 sm:gap-3.5 rounded-xl bg-white border border-[#EAE5DB] p-3.5 sm:p-4 shadow-2xs"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#173B4D] text-[#E5C158]">
-                      <Icon className="h-5 w-5 stroke-[2]" />
+                    <div className="flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg bg-[#173B4D] text-[#E5C158]">
+                      <Icon className="h-4 w-4 sm:h-5 sm:w-5 stroke-[2]" />
                     </div>
-                    <span className="text-sm font-semibold text-[#173B4D] leading-snug text-left">
+                    <span className="text-xs xs:text-[13px] sm:text-sm font-semibold text-[#173B4D] leading-snug text-left">
                       {item.text}
                     </span>
                   </div>
                 );
               })}
             </div>
-
-            <p className="mt-1 text-xs sm:text-sm text-[#5C6E75] leading-relaxed text-center md:text-left">
-              Organizado por volumes e temas para você abrir o mapa certo em segundos, sem depender de aplicativos pesados.
-            </p>
           </div>
         </div>
 

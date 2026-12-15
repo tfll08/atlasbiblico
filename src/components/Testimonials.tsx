@@ -377,12 +377,6 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onCtaClick }) => {
               </div>
             ))}
           </div>
-
-          <div className="mt-4 text-center">
-            <span className="text-xs text-[#5C6E75] font-medium tracking-wide">
-              Rolagem contínua automática • Toque ou use as setas para pausar e navegar
-            </span>
-          </div>
         </div>
 
         {/* Section CTA Button leading to offer */}
