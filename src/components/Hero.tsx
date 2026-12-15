@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Check } from 'lucide-react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface HeroProps {
   onCtaClick: () => void;
@@ -12,9 +12,41 @@ const AUDIENCE_ITEMS = [
   'quem prepara aulas e mensagens',
 ];
 
+const HERO_SLIDES = [
+  {
+    src: '/images/hero/slide-1.webp',
+    srcMobile: '/images/hero/slide-1-mobile.webp',
+    fallbackSrc: 'https://i.imgur.com/4v7nZvM.png',
+    alt: 'Atlas Bíblico Visual — Visualização dos mapas e conteúdos da coleção',
+  },
+  {
+    src: '/images/hero/slide-2.webp',
+    srcMobile: '/images/hero/slide-2-mobile.webp',
+    fallbackSrc: 'https://i.imgur.com/F006HuC.png',
+    alt: 'Atlas Bíblico Visual — Páginas ilustradas com rotas e acontecimentos bíblicos',
+  },
+  {
+    src: '/images/hero/slide-3.webp',
+    srcMobile: '/images/hero/slide-3-mobile.webp',
+    fallbackSrc: 'https://i.imgur.com/KGdcYpL.png',
+    alt: 'Atlas Bíblico Visual — Detalhes visuais de geografia e história bíblica',
+  },
+  {
+    src: '/images/hero/slide-4.webp',
+    srcMobile: '/images/hero/slide-4-mobile.webp',
+    fallbackSrc: 'https://i.imgur.com/DijCfIO.png',
+    alt: 'Atlas Bíblico Visual — Mapas, cronologias e contextos visuais para estudo',
+  },
+];
+
 export const Hero: React.FC<HeroProps> = ({ onCtaClick }) => {
   const [audienceIndex, setAudienceIndex] = useState(0);
   const [isFading, setIsFading] = useState(false);
+
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartXRef = useRef<number | null>(null);
+  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     let fadeTimeout: ReturnType<typeof setTimeout> | null = null;
@@ -31,6 +63,58 @@ export const Hero: React.FC<HeroProps> = ({ onCtaClick }) => {
       if (fadeTimeout) clearTimeout(fadeTimeout);
     };
   }, []);
+
+  const pauseTemporarily = useCallback((durationMs = 5000) => {
+    setIsPaused(true);
+    if (resumeTimerRef.current) {
+      clearTimeout(resumeTimerRef.current);
+    }
+    resumeTimerRef.current = setTimeout(() => {
+      setIsPaused(false);
+    }, durationMs);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    };
+  }, []);
+
+  // Auto-advance carousel every 3.8s unless paused
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 3800);
+    return () => clearInterval(timer);
+  }, [isPaused]);
+
+  const goToSlide = (index: number) => {
+    const normalized = (index + HERO_SLIDES.length) % HERO_SLIDES.length;
+    setCurrentSlide(normalized);
+    pauseTemporarily(5500);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartXRef.current = e.touches[0].clientX;
+    setIsPaused(true);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartXRef.current === null) return;
+    const diff = touchStartXRef.current - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 35) {
+      if (diff > 0) {
+        goToSlide(currentSlide + 1);
+      } else {
+        goToSlide(currentSlide - 1);
+      }
+    } else {
+      pauseTemporarily(3500);
+    }
+    touchStartXRef.current = null;
+  };
+
   return (
     <section id="hero" className="bg-white px-3.5 xs:px-4 sm:px-6 pt-5 sm:pt-10 pb-10 sm:pb-16">
       <div className="mx-auto max-w-5xl text-center">
@@ -43,29 +127,92 @@ export const Hero: React.FC<HeroProps> = ({ onCtaClick }) => {
           as histórias aconteceram
         </h1>
 
-        {/* Mockup Principal */}
-        <div className="relative mx-auto mt-4 sm:mt-6 w-full max-w-3xl flex flex-col items-center justify-center">
-          <picture className="w-full max-w-2xl sm:max-w-3xl flex justify-center">
-            <source media="(max-width: 640px)" srcSet="/images/hero-bundle-mobile.webp" type="image/webp" />
-            <source media="(min-width: 641px)" srcSet="/images/hero-bundle.webp" type="image/webp" />
-            <img
-              src="/images/hero-bundle.webp"
-              alt="Atlas Bíblico Visual em plataforma digital no celular e nos 4 volumes ilustrados"
-              width={1200}
-              height={900}
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-              referrerPolicy="no-referrer"
-              draggable={false}
-              onError={(e) => {
-                if (e.currentTarget.src !== 'https://i.imgur.com/GqMNX5T.png') {
-                  e.currentTarget.src = 'https://i.imgur.com/GqMNX5T.png';
-                }
-              }}
-              className="w-full max-h-[260px] xs:max-h-[290px] sm:max-h-[420px] md:max-h-[460px] h-auto object-contain select-none filter drop-shadow-md"
-            />
-          </picture>
+        {/* Carrossel Principal */}
+        <div
+          className="relative mx-auto mt-4 sm:mt-6 w-full max-w-[320px] xs:max-w-[360px] sm:max-w-[430px] md:max-w-[460px] select-none"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          aria-roledescription="carousel"
+          aria-label="Galeria de prévias do Atlas Bíblico Visual"
+        >
+          <div
+            className="relative overflow-hidden rounded-2xl border border-[#EAE5DB] bg-[#FAF8F5] shadow-md aspect-square"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
+            <div
+              className="flex h-full w-full transition-transform duration-500 ease-out"
+              style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+            >
+              {HERO_SLIDES.map((slide, idx) => (
+                <div key={slide.src} className="w-full h-full shrink-0">
+                  <picture className="w-full h-full block">
+                    <source media="(max-width: 640px)" srcSet={slide.srcMobile} type="image/webp" />
+                    <source media="(min-width: 641px)" srcSet={slide.src} type="image/webp" />
+                    <img
+                      src={slide.src}
+                      alt={slide.alt}
+                      width={960}
+                      height={960}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      fetchPriority={idx === 0 ? 'high' : 'auto'}
+                      referrerPolicy="no-referrer"
+                      draggable={false}
+                      onError={(e) => {
+                        if (e.currentTarget.src !== slide.fallbackSrc) {
+                          e.currentTarget.src = slide.fallbackSrc;
+                        }
+                      }}
+                      className="w-full h-full object-contain select-none"
+                    />
+                  </picture>
+                </div>
+              ))}
+            </div>
+
+            {/* Botão Anterior */}
+            <button
+              type="button"
+              onClick={() => goToSlide(currentSlide - 1)}
+              aria-label="Imagem anterior"
+              className="absolute left-1.5 sm:left-2 top-1/2 -translate-y-1/2 z-10 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-white/45 hover:bg-white/85 text-[#173B4D]/70 hover:text-[#173B4D] border border-[#173B4D]/10 opacity-75 hover:opacity-100 backdrop-blur-xs transition-all active:scale-95 cursor-pointer"
+            >
+              <ChevronLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4 stroke-[2]" />
+            </button>
+
+            {/* Botão Próximo */}
+            <button
+              type="button"
+              onClick={() => goToSlide(currentSlide + 1)}
+              aria-label="Próxima imagem"
+              className="absolute right-1.5 sm:right-2 top-1/2 -translate-y-1/2 z-10 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-white/45 hover:bg-white/85 text-[#173B4D]/70 hover:text-[#173B4D] border border-[#173B4D]/10 opacity-75 hover:opacity-100 backdrop-blur-xs transition-all active:scale-95 cursor-pointer"
+            >
+              <ChevronRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 stroke-[2]" />
+            </button>
+          </div>
+
+          {/* Indicadores (Dots) para navegação manual */}
+          <div className="mt-3 flex items-center justify-center gap-2" role="tablist" aria-label="Selecionar imagem">
+            {HERO_SLIDES.map((_, idx) => {
+              const isActive = idx === currentSlide;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`Ver imagem ${idx + 1} de ${HERO_SLIDES.length}`}
+                  onClick={() => goToSlide(idx)}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    isActive
+                      ? 'w-6 bg-[#173B4D]'
+                      : 'w-2 bg-[#173B4D]/25 hover:bg-[#173B4D]/45'
+                  }`}
+                />
+              );
+            })}
+          </div>
         </div>
 
         {/* Subheadline */}
